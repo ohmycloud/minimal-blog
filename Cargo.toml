@@ -1,0 +1,19 @@
+[package]
+name = "minimal-blog"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "minimal-blog"
+path = "src/main.rs"
+
+[[bin]]
+name = "markd"
+path = "src/bin/markd.rs"
+
+[dependencies]
+askama = "0.14.0"
+axum = "0.8.4"
+sqlx = { version = "0.8.6", features = ["runtime-tokio-rustls", "postgres", "macros", "time"] }
+tokio = { version = "1.47.1", features = ["macros", "rt-multi-thread"] }
+tower-http = { version = "0.6.6", features = ["full"] }
