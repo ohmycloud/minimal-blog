@@ -74,12 +74,10 @@ async fn post(
 }
 
 async fn index(State(state): State<Arc<Vec<Post>>>) -> impl IntoResponse {
-    let s = state.clone();
-    let mut plinks: Vec<(String, String)> = Vec::new();
-
-    for i in 0..s.len() {
-        plinks.push((s[i].post_date.to_string().clone(), s[i].post_title.clone()));
-    }
+    let plinks: Vec<(String, String)> = state
+        .iter()
+        .map(|post| (post.post_date.to_string(), post.clone().post_title))
+        .collect();
 
     let template = IndexTemplate {
         index_title: String::from("My blog"),
