@@ -32,7 +32,7 @@ pub struct PostTemplate<'a> {
 #[template(path = "../templates/index.html")]
 pub struct IndexTemplate<'a> {
     pub index_title: String,
-    pub index_links: &'a Vec<String>,
+    pub index_links: &'a Vec<(String, String)>,
 }
 
 async fn post(
@@ -75,10 +75,10 @@ async fn post(
 
 async fn index(State(state): State<Arc<Vec<Post>>>) -> impl IntoResponse {
     let s = state.clone();
-    let mut plinks: Vec<String> = Vec::new();
+    let mut plinks: Vec<(String, String)> = Vec::new();
 
     for i in 0..s.len() {
-        plinks.push(s[i].post_title.clone());
+        plinks.push((s[i].post_date.to_string().clone(), s[i].post_title.clone()));
     }
 
     let template = IndexTemplate {
@@ -114,12 +114,14 @@ async fn main() {
         .expect("Couldn't fetch posts");
 
     let state = Arc::new(posts);
+    let address = "127.0.0.1:3333";
+    println!("listening on: http://{}", address);
 
     let app = Router::new()
         .route("/", get(index))
         .route("/post/{query_title}", get(post))
         .nest_service("/assets", ServeDir::new("assets"))
         .with_state(state);
-    let listener = TcpListener::bind("127.0.0.1:3333").await.unwrap();
+    let listener = TcpListener::bind(address).await.unwrap();
     axum::serve(listener, app).await.unwrap();
 }

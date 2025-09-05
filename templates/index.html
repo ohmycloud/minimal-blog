@@ -7,8 +7,8 @@
     <body>
         <div class="links">
             <ul>
-                {% for item in index_links %}
-                <li><a href="/post/{{ item }}">{{ item }}</a></li>
+                {% for (date, title) in index_links %}
+                <li>{{ date }} <a href="/post/{{ title }}">{{ title }}</a></li>
                 {% endfor %}
             </ul>
         </div>
